@@ -21,7 +21,7 @@ class YandexController extends Controller
      * @return JsonResponse
      * @throws GuzzleException|Exception
      */
-    private function getReviewsAndRatingByUrl(Request $request): JsonResponse
+    public function getReviewsAndRatingByUrl(Request $request): JsonResponse
     {
         {
             $url = $request->input('url');
@@ -37,7 +37,6 @@ class YandexController extends Controller
                     'company_rating' => [
                         'rating' => $ratingData,
                         'rating_count' => $ratingCount,
-                        'rating_sscount' => phpversion(),
                     ],
                     'reviews' => $reviews
                 ]);
